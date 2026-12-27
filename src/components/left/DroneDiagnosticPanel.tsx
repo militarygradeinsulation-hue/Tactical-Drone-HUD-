@@ -11,8 +11,11 @@ export const DroneDiagnosticPanel: React.FC<Props> = ({ frame, onToggleAutonomou
   const [focusedSub, setFocusedSub] = useState<string>('PAYLOAD');
 
   const activeSegments = Math.round((frame.powerPct / 100) * 16);
-  const rotorSpinDeg = (frame.timeSec * 720) % 360;
-  const hoverBob = Math.sin(frame.timeSec * 2.2) * 2.4;
+  const rotorSpinDeg = (frame.timeSec * 860) % 360;
+  const hoverBob =
+    Math.sin(frame.timeSec * 2.6) * 2.2 +
+    Math.sin(frame.timeSec * 19.3) * 0.45 +
+    Math.cos(frame.timeSec * 31.1) * 0.25;
 
   const formatTimer = (sec: number) => {
     const total = Math.floor(sec) + 5048; // T+01:24:08 base
@@ -95,10 +98,10 @@ export const DroneDiagnosticPanel: React.FC<Props> = ({ frame, onToggleAutonomou
 
           {/* Center Isometric 3D Wireframe Drone */}
           <div className="relative flex flex-col items-center justify-between min-h-0 overflow-hidden">
-            <svg viewBox="0 0 320 190" className="w-full h-full max-h-[168px] overflow-visible select-none">
+            <svg viewBox="0 0 320 190" className="w-full h-full max-h-[168px] overflow-visible select-none hud-fuzz-cyan">
               <defs>
                 <radialGradient id="droneGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#76d4eb" stopOpacity="0.16" />
+                  <stop offset="0%" stopColor="#76d4eb" stopOpacity="0.14" />
                   <stop offset="100%" stopColor="#76d4eb" stopOpacity="0" />
                 </radialGradient>
               </defs>
@@ -111,23 +114,23 @@ export const DroneDiagnosticPanel: React.FC<Props> = ({ frame, onToggleAutonomou
                 ry="26"
                 fill="url(#droneGlow)"
                 stroke="#30485a"
-                strokeWidth="0.7"
+                strokeWidth="0.45"
                 strokeDasharray="2 3"
               />
-              <ellipse cx="155" cy="144" rx="46" ry="13" fill="none" stroke="#243847" strokeWidth="0.6" />
+              <ellipse cx="155" cy="144" rx="46" ry="13" fill="none" stroke="#243847" strokeWidth="0.4" />
 
               <g transform={`translate(0, ${hoverBob.toFixed(2)})`}>
                 {/* Chassis Arms */}
-                <line x1="154" y1="84" x2="168" y2="52" stroke="#99d9eb" strokeWidth="1.2" />
-                <line x1="154" y1="84" x2="244" y2="84" stroke="#99d9eb" strokeWidth="1.2" />
-                <line x1="154" y1="84" x2="126" y2="112" stroke="#99d9eb" strokeWidth="1.2" />
-                <line x1="154" y1="84" x2="74" y2="76" stroke="#99d9eb" strokeWidth="1.2" />
+                <line x1="154" y1="84" x2="168" y2="52" stroke="#99d9eb" strokeWidth="0.7" />
+                <line x1="154" y1="84" x2="244" y2="84" stroke="#99d9eb" strokeWidth="0.7" />
+                <line x1="154" y1="84" x2="126" y2="112" stroke="#99d9eb" strokeWidth="0.7" />
+                <line x1="154" y1="84" x2="74" y2="76" stroke="#99d9eb" strokeWidth="0.7" />
 
                 {/* Arm structural struts */}
-                <line x1="146" y1="79" x2="168" y2="55" stroke="#537c91" strokeWidth="0.7" />
-                <line x1="164" y1="80" x2="244" y2="87" stroke="#537c91" strokeWidth="0.7" />
-                <line x1="148" y1="90" x2="126" y2="115" stroke="#537c91" strokeWidth="0.7" />
-                <line x1="142" y1="82" x2="74" y2="79" stroke="#537c91" strokeWidth="0.7" />
+                <line x1="146" y1="79" x2="168" y2="55" stroke="#537c91" strokeWidth="0.45" />
+                <line x1="164" y1="80" x2="244" y2="87" stroke="#537c91" strokeWidth="0.45" />
+                <line x1="148" y1="90" x2="126" y2="115" stroke="#537c91" strokeWidth="0.45" />
+                <line x1="142" y1="82" x2="74" y2="79" stroke="#537c91" strokeWidth="0.45" />
 
                 {/* Central Wireframe Fuselage Dome & Cage */}
                 <polygon
@@ -135,20 +138,20 @@ export const DroneDiagnosticPanel: React.FC<Props> = ({ frame, onToggleAutonomou
                   fill="#0b151e"
                   fillOpacity="0.85"
                   stroke="#bdeeff"
-                  strokeWidth="1"
+                  strokeWidth="0.65"
                 />
                 <polygon
                   points="142,72 154,64 166,72 162,84 146,84"
                   fill="none"
                   stroke="#76d4eb"
-                  strokeWidth="0.8"
+                  strokeWidth="0.5"
                 />
-                <ellipse cx="154" cy="79" rx="18" ry="8" fill="none" stroke="#629eb3" strokeWidth="0.7" />
+                <ellipse cx="154" cy="79" rx="18" ry="8" fill="none" stroke="#629eb3" strokeWidth="0.45" />
                 {/* Gimbal / Sensor Under-Pod */}
-                <circle cx="154" cy="103" r="6.5" fill="#091016" stroke="#bdeeff" strokeWidth="0.9" />
-                <circle cx="154" cy="103" r="2.6" fill="#e85527" />
+                <circle cx="154" cy="103" r="6.5" fill="#091016" stroke="#bdeeff" strokeWidth="0.55" />
+                <circle cx="154" cy="103" r="2.2" fill="#e85527" />
                 {/* Landing skids */}
-                <path d="M138,94 L132,110 M170,94 L176,110" stroke="#5d8699" strokeWidth="0.8" />
+                <path d="M138,94 L132,110 M170,94 L176,110" stroke="#5d8699" strokeWidth="0.5" />
 
                 {/* 4 Spinning Rotors */}
                 {rotorCenters.map((r, idx) => {
@@ -158,16 +161,15 @@ export const DroneDiagnosticPanel: React.FC<Props> = ({ frame, onToggleAutonomou
                   const by = Math.sin(rad) * r.ry * 0.9;
                   return (
                     <g key={r.label}>
-                      {/* Outer Shroud */}
                       <ellipse
                         cx={r.cx}
                         cy={r.cy}
                         rx={r.rx}
                         ry={r.ry}
                         fill="#76d4eb"
-                        fillOpacity="0.06"
+                        fillOpacity="0.05"
                         stroke="#c4eefb"
-                        strokeWidth="0.9"
+                        strokeWidth="0.55"
                       />
                       <ellipse
                         cx={r.cx}
@@ -176,16 +178,15 @@ export const DroneDiagnosticPanel: React.FC<Props> = ({ frame, onToggleAutonomou
                         ry={r.ry * 0.85}
                         fill="none"
                         stroke="#456b7d"
-                        strokeWidth="0.6"
+                        strokeWidth="0.4"
                       />
-                      {/* Spinning Rotor Blades */}
                       <line
                         x1={r.cx - bx}
                         y1={r.cy - by}
                         x2={r.cx + bx}
                         y2={r.cy + by}
                         stroke="#e2f7ff"
-                        strokeWidth="1.1"
+                        strokeWidth="0.7"
                         strokeOpacity="0.9"
                       />
                       <line
@@ -194,10 +195,10 @@ export const DroneDiagnosticPanel: React.FC<Props> = ({ frame, onToggleAutonomou
                         x2={r.cx + by * 1.4}
                         y2={r.cy - bx * 0.35}
                         stroke="#76d4eb"
-                        strokeWidth="0.7"
+                        strokeWidth="0.45"
                         strokeOpacity="0.55"
                       />
-                      <circle cx={r.cx} cy={r.cy} r="2.2" fill="#e2f7ff" />
+                      <circle cx={r.cx} cy={r.cy} r="1.8" fill="#e2f7ff" />
                     </g>
                   );
                 })}

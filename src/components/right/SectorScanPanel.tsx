@@ -46,14 +46,14 @@ export const SectorScanPanel: React.FC<Props> = ({ frame }) => {
                 r={r}
                 fill="none"
                 stroke="#1d2c3a"
-                strokeWidth="0.8"
+                strokeWidth="0.45"
                 strokeDasharray={r === 52 ? '2 2' : undefined}
               />
             ))}
 
             {/* Crosshair Axes */}
-            <line x1={cx} y1={cy - rMax} x2={cx} y2={cy + rMax} stroke="#192632" strokeWidth="0.7" />
-            <line x1={cx - rMax} y1={cy} x2={cx + rMax} y2={cy} stroke="#192632" strokeWidth="0.7" />
+            <line x1={cx} y1={cy - rMax} x2={cx} y2={cy + rMax} stroke="#192632" strokeWidth="0.45" />
+            <line x1={cx - rMax} y1={cy} x2={cx + rMax} y2={cy} stroke="#192632" strokeWidth="0.45" />
 
             {/* Outer Degree Ticks */}
             {Array.from({ length: 36 }, (_, i) => {
@@ -68,7 +68,7 @@ export const SectorScanPanel: React.FC<Props> = ({ frame }) => {
                   x2={cx + Math.cos(rad) * rMax}
                   y2={cy + Math.sin(rad) * rMax}
                   stroke={deg % 30 === 0 ? '#5c7282' : '#263746'}
-                  strokeWidth="0.7"
+                  strokeWidth="0.45"
                 />
               );
             })}
@@ -95,7 +95,7 @@ export const SectorScanPanel: React.FC<Props> = ({ frame }) => {
 
             {/* Sweep Cone & Leading Beam */}
             <path d={wedgeD} fill="url(#radarWedge)" />
-            <line x1={cx} y1={cy} x2={x2} y2={y2} stroke="#a6edff" strokeWidth="1.2" />
+            <line x1={cx} y1={cy} x2={x2 + Math.sin(frame.timeSec * 41) * 0.6} y2={y2 + Math.cos(frame.timeSec * 43) * 0.6} stroke="#a6edff" strokeWidth="0.65" className="hud-fuzz-cyan" />
 
             {/* Radar Blips */}
             {frame.radarBlips.map((blip) => {

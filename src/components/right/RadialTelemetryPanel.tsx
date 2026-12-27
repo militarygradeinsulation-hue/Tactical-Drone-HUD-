@@ -101,20 +101,21 @@ export const RadialTelemetryPanel: React.FC<Props> = ({ frame }) => {
           <line
             x1={cx}
             y1={cy}
-            x2={cx + Math.cos(((frame.radialAngle - 90) * Math.PI) / 180) * 78}
-            y2={cy + Math.sin(((frame.radialAngle - 90) * Math.PI) / 180) * 78}
+            x2={cx + Math.cos(((frame.radialAngle - 90) * Math.PI) / 180) * 78 + Math.sin(frame.timeSec * 37) * 0.7}
+            y2={cy + Math.sin(((frame.radialAngle - 90) * Math.PI) / 180) * 78 + Math.cos(frame.timeSec * 41) * 0.7}
             stroke="#9be8fa"
-            strokeWidth="0.9"
-            strokeOpacity="0.8"
+            strokeWidth="0.6"
+            strokeOpacity="0.85"
+            className="hud-fuzz-cyan"
           />
 
           {/* Orbiting Orange Blip */}
-          <circle cx={bx} cy={by} r="4.5" fill="#e85527" fillOpacity="0.25" stroke="#e85527" strokeWidth="0.8" />
+          <circle cx={bx} cy={by} r="4.5" fill="#e85527" fillOpacity="0.25" stroke="#e85527" strokeWidth="0.55" />
           <circle cx={bx} cy={by} r="2" fill="#e85527" />
 
           {/* Center Reticle + Count */}
-          <circle cx={cx} cy={cy} r="23" fill="#090c10" stroke="#2c4152" strokeWidth="0.9" />
-          <ellipse cx={cx} cy={cy} rx="18" ry="12" fill="none" stroke="#45667a" strokeWidth="0.6" transform={`rotate(${frame.radialAngle * 0.5}, ${cx}, ${cy})`} />
+          <circle cx={cx} cy={cy} r="23" fill="#090c10" stroke="#2c4152" strokeWidth="0.6" />
+          <ellipse cx={cx} cy={cy} rx="18" ry="12" fill="none" stroke="#45667a" strokeWidth="0.45" className="hud-fuzz-cyan" transform={`rotate(${frame.radialAngle * 0.5}, ${cx}, ${cy})`} />
           <text
             x={cx}
             y={cy + 5}

@@ -84,6 +84,42 @@
   border-right: 1px solid #455c6e;
 }
 
+/* Screen 02: Argus Crimson/Amber Intelligence Theme overrides */
+.hud-theme-argus {
+  background-color: #080504;
+  color: #ebd6cd;
+}
+
+.hud-theme-argus .hud-panel {
+  background: rgba(14, 8, 6, 0.94);
+  border-color: #2c1510;
+}
+
+.hud-theme-argus .hud-panel > header {
+  border-bottom-color: rgba(58, 26, 18, 0.85);
+}
+
+.hud-theme-argus .hud-panel > header h2 {
+  color: #c25b3e;
+}
+
+.hud-theme-argus .hud-corner-tl,
+.hud-theme-argus .hud-corner-tr,
+.hud-theme-argus .hud-corner-bl,
+.hud-theme-argus .hud-corner-br {
+  border-color: #8f3c26;
+}
+
+.hud-theme-argus .hud-scroll::-webkit-scrollbar-track {
+  background: #090504;
+}
+.hud-theme-argus .hud-scroll::-webkit-scrollbar-thumb {
+  background: #3d1c14;
+}
+.hud-theme-argus .hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: #e8512b;
+}
+
 /* Subtle tactical halftone / scanline texture for decode banner & map */
 .hud-halftone {
   background-image: radial-gradient(rgba(118, 212, 235, 0.12) 1px, transparent 1px);
@@ -113,6 +149,15 @@
 }
 .hud-scroll::-webkit-scrollbar-thumb:hover {
   background: #76d4eb;
+}
+
+/* Raw phosphor fuzz for thin HUD telemetry & oscilloscope lines */
+.hud-fuzz-cyan {
+  filter: drop-shadow(0 0 1.2px rgba(138, 215, 237, 0.65)) drop-shadow(0 0 3.2px rgba(118, 212, 235, 0.25));
+}
+
+.hud-fuzz-crimson {
+  filter: drop-shadow(0 0 1.2px rgba(232, 81, 43, 0.65)) drop-shadow(0 0 3.2px rgba(232, 81, 43, 0.26));
 }
 
 @media (prefers-reduced-motion: reduce) {

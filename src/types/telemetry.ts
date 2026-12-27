@@ -1,3 +1,43 @@
+export type ScreenStyle =
+  | 'vector'
+  | 'argus'
+  | 'hologrid'
+  | 'scifikit'
+  | 'slicer'
+  | 'future'
+  | 'oblivion'
+  | 'otd'
+  | 'scene3d'
+  | 'game'
+  | 'tools';
+export type ArgusStageMode = 'auto' | 'globe' | 'thermal' | 'blocks';
+export type ArgusActiveStage = 'globe' | 'thermal' | 'blocks';
+
+export interface ArgusTelemetryFrame {
+  timeSec: number;
+  isPlaying: boolean;
+  stageMode: ArgusStageMode;
+  activeStage: ArgusActiveStage;
+  countdownStr: string;
+  countdownSub: string;
+  phaseLabel: 'MATCH' | 'CORRELATE' | 'INGEST';
+  candidatesCount: number;
+  confidence: number;
+  sourceMetric: string;
+  convergenceLoad: number;
+  heartRate: number;
+  skinConductance: number;
+  pupilDilation: number;
+  oxygenLevel: number;
+  systemWeight: number;
+  falloffIndex: number;
+  activeCursorX: number;
+  activeCursorY: number;
+  terminalLines: string[];
+  activeOrderPct: number;
+  selectedCandidate: string;
+}
+
 export type DroneStatus = 'OPERATIONAL' | 'ALERT' | 'STANDBY' | 'OFFLINE';
 
 export interface FleetDrone {

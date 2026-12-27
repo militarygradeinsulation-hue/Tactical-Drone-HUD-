@@ -19,15 +19,28 @@ export const MissionMapPanel: React.FC<Props> = ({ frame, onJumpProgress }) => {
   const dx = frame.droneX * mapW;
   const dy = frame.droneY * mapH;
 
-  // Build SVG path for full planned loop & active traveled trail
+  // Build raw multi-segment SVG path for full planned loop & jittered active traveled trail
   const fullPathD = MISSION_PATH_POINTS.map(
     ([x, y], i) => `${i === 0 ? 'M' : 'L'} ${(x * mapW).toFixed(1)},${(y * mapH).toFixed(1)}`
   ).join(' ') + ' Z';
 
   const activeCount = Math.max(2, Math.floor(frame.missionProgress * MISSION_PATH_POINTS.length));
-  const activePathD = MISSION_PATH_POINTS.slice(0, activeCount)
-    .map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${(x * mapW).toFixed(1)},${(y * mapH).toFixed(1)}`)
-    .join(' ');
+  const activePts: string[] = [];
+  for (let i = 0; i < activeCount; i++) {
+    const [x0, y0] = MISSION_PATH_POINTS[i];
+    const px = x0 * mapW;
+    const py = y0 * mapH;
+    if (i > 0) {
+      const [px0, py0] = MISSION_PATH_POINTS[i - 1];
+      const mx = ((px0 + x0) * 0.5) * mapW + Math.sin(frame.timeSec * 31 + i * 7.3) * 1.1;
+      const my = ((py0 + y0) * 0.5) * mapH + Math.cos(frame.timeSec * 29 + i * 5.9) * 1.1;
+      activePts.push(`L ${mx.toFixed(1)},${my.toFixed(1)}`);
+    }
+    const jx = Math.sin(frame.timeSec * 23 + i * 4.1) * 0.65;
+    const jy = Math.cos(frame.timeSec * 27 + i * 3.7) * 0.65;
+    activePts.push(`${i === 0 ? 'M' : 'L'} ${(px + jx).toFixed(1)},${(py + jy).toFixed(1)}`);
+  }
+  const activePathD = activePts.join(' ');
 
   // Altitude curve & bracket Y position (100..600 m)
   const altNorm = Math.max(0.08, Math.min(0.92, 1 - (frame.altitude - 100) / 520));
@@ -125,7 +138,7 @@ export const MissionMapPanel: React.FC<Props> = ({ frame, onJumpProgress }) => {
                 ))}
 
                 {/* Topographic Contour Lines */}
-                <g fill="none" stroke="#284c63" strokeWidth="0.7" strokeOpacity="0.75">
+                <g fill="none" stroke="#284c63" strokeWidth="0.45" strokeOpacity="0.72" className="hud-fuzz-cyan">
                   <path d="M-20,65 Q70,40 120,95 T210,165 T120,275 T-10,310" />
                   <path d="M-10,95 Q60,72 98,118 T175,180 T98,248 T0,278" />
                   <path d="M18,125 Q52,110 78,136 T130,182 T76,224 T18,244" />
@@ -141,7 +154,7 @@ export const MissionMapPanel: React.FC<Props> = ({ frame, onJumpProgress }) => {
                   points="285,0 385,0 385,48 422,48 422,92 456,92 456,158 416,158 416,204 300,204 300,165 256,165 256,110 232,110 232,48 285,48"
                   fill="url(#restrictedHatch)"
                   stroke="#e85527"
-                  strokeWidth="1.1"
+                  strokeWidth="0.65"
                   strokeOpacity="0.88"
                 />
 
@@ -164,18 +177,26 @@ export const MissionMapPanel: React.FC<Props> = ({ frame, onJumpProgress }) => {
                   d={fullPathD}
                   fill="none"
                   stroke="#72a7bd"
-                  strokeWidth="1"
-                  strokeDasharray="4 3"
-                  strokeOpacity="0.65"
+                  strokeWidth="0.55"
+                  strokeDasharray="3 2.5"
+                  strokeOpacity="0.6"
                 />
 
-                {/* Glowing Solid Traveled Active Flight Path */}
+                {/* Phosphor-Fuzzed Thin Raw Active Flight Path */}
                 <path
                   d={activePathD}
                   fill="none"
-                  stroke="#9be8fa"
-                  strokeWidth="1.8"
+                  stroke="#76d4eb"
+                  strokeWidth="2.1"
+                  strokeOpacity="0.22"
+                />
+                <path
+                  d={activePathD}
+                  fill="none"
+                  stroke="#a8ecfc"
+                  strokeWidth="0.7"
                   strokeOpacity="0.95"
+                  className="hud-fuzz-cyan"
                 />
 
                 {/* Clickable Waypoints */}
@@ -204,16 +225,16 @@ export const MissionMapPanel: React.FC<Props> = ({ frame, onJumpProgress }) => {
                 ))}
 
                 {/* Full-Span Drone Tracking Crosshair */}
-                <line x1="0" y1={dy} x2={mapW} y2={dy} stroke="#86bfd4" strokeWidth="0.65" strokeOpacity="0.55" />
-                <line x1={dx} y1="0" x2={dx} y2={mapH} stroke="#86bfd4" strokeWidth="0.65" strokeOpacity="0.55" />
+                <line x1="0" y1={dy + Math.sin(frame.timeSec * 37) * 0.4} x2={mapW} y2={dy - Math.sin(frame.timeSec * 31) * 0.4} stroke="#86bfd4" strokeWidth="0.45" strokeOpacity="0.55" className="hud-fuzz-cyan" />
+                <line x1={dx + Math.cos(frame.timeSec * 33) * 0.4} y1="0" x2={dx - Math.cos(frame.timeSec * 29) * 0.4} y2={mapH} stroke="#86bfd4" strokeWidth="0.45" strokeOpacity="0.55" className="hud-fuzz-cyan" />
 
                 {/* Active Drone Position Reticle */}
                 <g transform={`translate(${dx}, ${dy})`}>
-                  <circle cx="0" cy="0" r="10" fill="#76d4eb" fillOpacity="0.12" stroke="#76d4eb" strokeWidth="0.7" />
-                  <circle cx="0" cy="0" r="4" fill="#090c10" stroke="#e6f1f7" strokeWidth="1.2" />
+                  <circle cx="0" cy="0" r="10" fill="#76d4eb" fillOpacity="0.1" stroke="#76d4eb" strokeWidth="0.45" className="hud-fuzz-cyan" />
+                  <circle cx="0" cy="0" r="4" fill="#090c10" stroke="#e6f1f7" strokeWidth="0.7" />
                   <circle cx="0" cy="0" r="1.5" fill="#e85527" />
                   <g transform={`rotate(${frame.heading})`}>
-                    <polygon points="0,-13 -3,-7 3,-7" fill="#9be8fa" />
+                    <polygon points="0,-13 -2.5,-7 2.5,-7" fill="#9be8fa" />
                   </g>
                 </g>
               </svg>
@@ -263,15 +284,16 @@ export const MissionMapPanel: React.FC<Props> = ({ frame, onJumpProgress }) => {
                 d="M 18,0 C 34,55 40,95 26,145 C 14,190 42,240 22,320"
                 fill="none"
                 stroke="#496578"
-                strokeWidth="1"
+                strokeWidth="0.5"
               />
               <path
-                d={`M 18,0 C 34,55 40,95 26,145 C 14,190 42,240 22,320`}
+                d={`M ${18 + Math.sin(frame.timeSec * 29) * 0.8},0 C ${34 + Math.cos(frame.timeSec * 37) * 0.9},55 ${40 + Math.sin(frame.timeSec * 23) * 0.7},95 26,145 C 14,190 ${42 + Math.cos(frame.timeSec * 31) * 0.8},240 22,320`}
                 fill="none"
                 stroke="#9be8fa"
-                strokeWidth="1.2"
+                strokeWidth="0.65"
                 strokeDasharray="320"
                 strokeDashoffset={320 - altBracketY}
+                className="hud-fuzz-cyan"
               />
             </svg>
 

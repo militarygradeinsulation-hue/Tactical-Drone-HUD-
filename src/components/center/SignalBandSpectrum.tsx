@@ -10,16 +10,18 @@ export const SignalBandSpectrum: React.FC<Props> = ({ frame }) => {
   const [hoverX, setHoverX] = useState<number | null>(null);
   const width = 560;
   const height = 56;
-  const bins = 92;
+  const bins = 136;
 
   const buildLayer = (seed: number, ampScale: number, speed: number) => {
     const pts: string[] = [`0,${height}`];
     for (let i = 0; i <= bins; i++) {
       const x = (i / bins) * width;
-      const v =
-        Math.abs(Math.sin(i * 0.55 + seed + frame.timeSec * speed)) * 0.55 +
-        Math.abs(Math.cos(i * 1.15 - seed * 2 - frame.timeSec * speed * 0.7)) * 0.45;
-      const y = height - Math.max(4, v * height * ampScale);
+      const t = frame.timeSec;
+      const raw =
+        Math.abs(Math.sin(i * 0.85 + seed + t * speed * 3.1)) * 0.48 +
+        Math.abs(Math.cos(i * 1.95 - seed * 2 - t * speed * 4.4)) * 0.34 +
+        Math.abs(Math.sin(i * 4.3 + t * 14)) * 0.18;
+      const y = height - Math.max(3, raw * height * ampScale);
       pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
     }
     pts.push(`${width},${height}`);
@@ -54,30 +56,30 @@ export const SignalBandSpectrum: React.FC<Props> = ({ frame }) => {
           }}
           onMouseLeave={() => setHoverX(null)}
         >
-          <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="w-full h-full">
-            <line x1="0" y1={height * 0.35} x2={width} y2={height * 0.35} stroke="#16212b" strokeWidth="0.7" />
-            <line x1="0" y1={height * 0.7} x2={width} y2={height * 0.7} stroke="#16212b" strokeWidth="0.7" />
+          <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="w-full h-full hud-fuzz-cyan">
+            <line x1="0" y1={height * 0.35} x2={width} y2={height * 0.35} stroke="#16212b" strokeWidth="0.45" />
+            <line x1="0" y1={height * 0.7} x2={width} y2={height * 0.7} stroke="#16212b" strokeWidth="0.45" />
 
             <polygon
               points={orangePts}
               fill="#e85527"
-              fillOpacity="0.28"
+              fillOpacity="0.22"
               stroke="#e85527"
-              strokeWidth="0.85"
+              strokeWidth="0.55"
             />
             <polygon
               points={creamPts}
               fill="#ece3b4"
-              fillOpacity="0.2"
+              fillOpacity="0.16"
               stroke="#ece3b4"
-              strokeWidth="0.75"
+              strokeWidth="0.5"
             />
             <polygon
               points={cyanPts}
               fill="#76d4eb"
-              fillOpacity="0.26"
-              stroke="#76d4eb"
-              strokeWidth="0.9"
+              fillOpacity="0.2"
+              stroke="#9be8fa"
+              strokeWidth="0.55"
             />
 
             <line x1={markerX} y1="0" x2={markerX} y2={height} stroke="#e6f1f7" strokeWidth="0.8" strokeOpacity="0.8" />

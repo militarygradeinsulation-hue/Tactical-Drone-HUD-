@@ -34,17 +34,18 @@ export const CalibrationClusterPanel: React.FC<Props> = ({ frame }) => {
                 )}
                 {/* Calibration Spline Traces */}
                 <path
-                  d="M5,5 Q35,18 55,48 T85,85"
+                  d={`M5,5 Q35,${18 + Math.sin(frame.timeSec * 29) * 1.1} 55,48 T85,85`}
                   fill="none"
                   stroke="#76d4eb"
-                  strokeWidth="0.9"
-                  strokeOpacity="0.7"
+                  strokeWidth="0.55"
+                  strokeOpacity="0.78"
+                  className="hud-fuzz-cyan"
                 />
                 <path
-                  d="M5,5 Q20,42 52,55 T75,92"
+                  d={`M5,5 Q20,${42 + Math.cos(frame.timeSec * 33) * 1.1} 52,55 T75,92`}
                   fill="none"
                   stroke="#ece3b4"
-                  strokeWidth="0.7"
+                  strokeWidth="0.45"
                   strokeDasharray="2 2"
                   strokeOpacity="0.6"
                 />
@@ -110,28 +111,29 @@ export const CalibrationClusterPanel: React.FC<Props> = ({ frame }) => {
         {/* Terrain Model Wireframe */}
         <HudPanel title="TERRAIN MODEL" rightMeta="3D-M" className="h-full">
           <div className="flex-1 min-h-0 flex flex-col justify-between">
-            <svg viewBox="0 0 120 74" className="w-full flex-1 min-h-0">
+            <svg viewBox="0 0 120 74" className="w-full flex-1 min-h-0 hud-fuzz-cyan">
               {[0, 1, 2, 3, 4, 5].map((layer) => {
                 const baseY = 16 + layer * 7;
-                const shift = frame.timeSec * 0.8 + layer * 0.7;
-                const d = `M4,${baseY} Q25,${baseY - 10 + Math.sin(shift) * 3} 48,${baseY - 4} T88,${baseY - 9 + Math.cos(shift) * 3} L116,${baseY + 2}`;
+                const shift = frame.timeSec * 1.4 + layer * 0.7;
+                const rawJit = Math.sin(frame.timeSec * 39 + layer * 3.3) * 0.9;
+                const d = `M4,${baseY} Q25,${(baseY - 10 + Math.sin(shift) * 3.4 + rawJit).toFixed(1)} 48,${(baseY - 4 - rawJit).toFixed(1)} T88,${(baseY - 9 + Math.cos(shift) * 3.4 + rawJit).toFixed(1)} L116,${baseY + 2}`;
                 return (
                   <path
                     key={layer}
                     d={d}
                     fill="none"
                     stroke={layer === 5 ? '#d6e3eb' : '#4a6478'}
-                    strokeWidth={layer === 5 ? '1.2' : '0.7'}
-                    strokeOpacity={0.4 + layer * 0.12}
+                    strokeWidth={layer === 5 ? '0.65' : '0.45'}
+                    strokeOpacity={0.42 + layer * 0.11}
                   />
                 );
               })}
               {/* Lower bright ridge */}
               <path
-                d={`M4,60 Q32,${65 + Math.sin(frame.timeSec) * 2} 60,57 T116,58`}
+                d={`M4,60 Q32,${(65 + Math.sin(frame.timeSec * 2.5) * 2.2 + Math.cos(frame.timeSec * 41) * 0.8).toFixed(1)} 60,57 T116,58`}
                 fill="none"
                 stroke="#e6f1f7"
-                strokeWidth="1.2"
+                strokeWidth="0.65"
               />
               <polygon points="62,63 59,68 65,68" fill="#e6f1f7" />
             </svg>

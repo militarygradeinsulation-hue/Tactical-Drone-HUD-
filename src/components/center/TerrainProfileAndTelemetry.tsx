@@ -15,11 +15,20 @@ export const TerrainProfileAndTelemetry: React.FC<Props> = ({ frame }) => {
 
   const w = 540;
   const h = 110;
-  const points = ELEV_PROFILE.map((val, i) => {
-    const x = (i / (ELEV_PROFILE.length - 1)) * w;
-    const y = h - (val / 100) * (h - 14) - 4;
-    return [x, y] as const;
-  });
+  const points: Array<readonly [number, number]> = [];
+  for (let i = 0; i < ELEV_PROFILE.length - 1; i++) {
+    const v0 = ELEV_PROFILE[i];
+    const v1 = ELEV_PROFILE[i + 1];
+    for (let s = 0; s < 3; s++) {
+      const f = (i + s / 3) / (ELEV_PROFILE.length - 1);
+      const val = v0 + (v1 - v0) * (s / 3);
+      const rawNoise = Math.sin(frame.timeSec * 31 + i * 5.7 + s * 2.9) * 1.15 + Math.cos(frame.timeSec * 47 + i * 3.1) * 0.6;
+      const x = f * w;
+      const y = h - (val / 100) * (h - 14) - 4 + rawNoise;
+      points.push([x, y] as const);
+    }
+  }
+  points.push([w, h - (ELEV_PROFILE[ELEV_PROFILE.length - 1] / 100) * (h - 14) - 4] as const);
 
   const lineD = points.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
   const areaD = `${lineD} L ${w},${h} L 0,${h} Z`;
@@ -120,12 +129,13 @@ export const TerrainProfileAndTelemetry: React.FC<Props> = ({ frame }) => {
                 <line key={r} x1="0" y1={h * r} x2={w} y2={h * r} stroke="#1a2632" strokeWidth="0.6" />
               ))}
 
-              {/* Terrain Area Fill + Ridge Line */}
+              {/* Terrain Area Fill + Raw Fuzzy Thin Ridge Line */}
               <path d={areaD} fill="url(#terrainFill)" />
-              <path d={lineD} fill="none" stroke="#8ad7ed" strokeWidth="1.4" />
+              <path d={lineD} fill="none" stroke="#76d4eb" strokeWidth="1.9" strokeOpacity="0.2" />
+              <path d={lineD} fill="none" stroke="#9be8fa" strokeWidth="0.65" className="hud-fuzz-cyan" />
 
               {/* Drone Progress Cursor */}
-              <line x1={droneCursorX} y1="0" x2={droneCursorX} y2={h} stroke="#76d4eb" strokeWidth="0.9" strokeDasharray="3 2" />
+              <line x1={droneCursorX} y1="0" x2={droneCursorX} y2={h} stroke="#76d4eb" strokeWidth="0.55" strokeDasharray="2 2" className="hud-fuzz-cyan" />
 
               {hoverIdx !== null && (
                 <g>
