@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --hud-bg: #090c10;
+    --hud-surface: #0c1015;
+    --hud-surface-map: #0b1620;
+    --hud-border: #19232d;
+    --hud-cyan: #76d4eb;
+    --hud-cyan-bright: #9be8fa;
+    --hud-orange: #e85527;
+    --hud-cream: #ece3b4;
+    --hud-muted: #5a6c7b;
+    --hud-text: #d6e3eb;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--hud-bg);
+    color: var(--hud-text);
+    font-family: 'Chakra Petch', sans-serif;
+  }
+}
+
+.font-hud {
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.font-mono-hud {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision micro-panel with crisp 1px border and L-shaped corner brackets */
+.hud-panel {
+  position: relative;
+  background: rgba(12, 17, 23, 0.92);
+  border: 1px solid #16202a;
+}
+
+.hud-corner-tl,
+.hud-corner-tr,
+.hud-corner-bl,
+.hud-corner-br {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-corner-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid #455c6e;
+  border-left: 1px solid #455c6e;
+}
+
+.hud-corner-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 1px solid #455c6e;
+  border-right: 1px solid #455c6e;
+}
+
+.hud-corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1px solid #455c6e;
+  border-left: 1px solid #455c6e;
+}
+
+.hud-corner-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid #455c6e;
+  border-right: 1px solid #455c6e;
+}
+
+/* Subtle tactical halftone / scanline texture for decode banner & map */
+.hud-halftone {
+  background-image: radial-gradient(rgba(118, 212, 235, 0.12) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.hud-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Custom ultra-thin scrollbars for fleet & coordinate log */
+.hud-scroll::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+.hud-scroll::-webkit-scrollbar-track {
+  background: #090c10;
+}
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: #233342;
+}
+.hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: #76d4eb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

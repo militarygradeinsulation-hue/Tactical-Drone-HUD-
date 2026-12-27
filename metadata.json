@@ -1,0 +1,6 @@
+{
+  "name": "Tactical Drone HUD — Vector Path 11-B",
+  "description": "High-density desktop aerospace telemetry and tactical drone diagnostic HUD with live flight vector mapping, spectrum analysis, radar sweep, and fleet status.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
